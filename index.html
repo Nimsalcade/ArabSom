@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somali in Arabic script</title>
+<meta name="description" content="Type or paste Somali and see it written in Arabic script as you type, or turn it back into Latin letters. Tap a word to see how it is built.">
+<meta property="og:title" content="Somali in Arabic script">
+<meta property="og:description" content="Type or paste Somali and see it written in Arabic script as you type, or turn it back into Latin letters. Tap a word to see how it is built.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#66a8ec" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b2440" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* A loox, the wooden board of Somali Qur'an schools, on the blue of the flag */
+:root{color-scheme:light dark;
+--sky:light-dark(#66a8ec,#0b2440);--ink:light-dark(#06172a,#e9f2fc);--paper:light-dark(#fff,#123558);--soft:light-dark(#e6f0fb,#1b466f);--line:light-dark(#06172a33,#ffffff33);
+--wood:light-dark(#dcab6b,#5e3f25);--lit:light-dark(#efcb97,#7d5835);--shade:light-dark(#b9803f,#3f2814);--carve:light-dark(#221208,#fdf1de);--red:light-dark(#a3161c,#ffb8a6);
+--ar:'Scheherazade New','Noto Naskh Arabic','Geeza Pro','Segoe UI',serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:700}p{margin:0;max-width:66ch}
+button,.btn{font:600 16px/1 'Readex Pro',system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:10px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+button[hidden],[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[dir=rtl]{font-family:var(--ar)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dir{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);border-radius:12px;padding:4px;flex:0 1 400px}
+.dir button{border:0;color:var(--sky);min-height:44px;padding:0 10px;border-radius:9px}
+.dir button[aria-pressed=true]{background:var(--sky);color:var(--ink)}
+.tool{display:grid;gap:0 32px;grid-template-columns:minmax(0,1fr)}
+.sheet{background:var(--paper);border-radius:14px;padding:4px 14px 10px}
+.row{display:flex;align-items:center;gap:4px}.row label:first-child{flex:1;font-weight:600}
+.link{border:0;padding:0 8px;text-decoration:underline;text-underline-offset:4px;font-weight:400}
+.link input{position:absolute;opacity:0;width:1px;height:1px}.link:focus-within{outline:3px solid var(--ink)}
+textarea{display:block;width:100%;min-height:104px;max-height:46vh;border:0;background:none;color:inherit;font:400 19px/1.5 'Readex Pro',system-ui,sans-serif;padding:2px 0 8px;resize:none;outline:0}
+textarea[dir=rtl]{font:400 28px/1.8 var(--ar)}
+.sheet:focus-within{box-shadow:0 0 0 3px var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}
+.chips button{flex:none;border:0;background:var(--soft);font-weight:400;padding:0 14px}
+.keys button{font:400 28px/1 var(--ar);min-width:48px}
+.board{position:relative;margin-top:46px;background:var(--wood);color:var(--carve);border-radius:12px 12px 22px 22px;box-shadow:inset 0 2px 0 var(--lit),inset 3px 0 0 var(--lit),inset -3px 0 0 var(--shade),inset 0 -9px 0 var(--shade),0 12px 0 -3px #06172a40;display:flex;flex-direction:column}
+.board>svg{position:absolute}
+.grip{width:150px;height:50px;left:50%;top:-44px;margin-left:-75px}
+.grain{inset:4px 6px 12px;width:calc(100% - 12px);height:calc(100% - 16px);opacity:.34;pointer-events:none}
+#out{position:relative;flex:1;min-height:170px;padding:14px 20px 4px;font-size:var(--size,34px);line-height:1.95;white-space:pre-wrap;overflow-wrap:break-word;outline-offset:-6px}
+#out[dir=ltr]{font-family:'Readex Pro',system-ui,sans-serif;font-size:calc(var(--size,34px)*.68);line-height:1.6;padding-top:20px}
+#out i{font-style:normal;cursor:pointer;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#out i.name{background:color-mix(in srgb,var(--lit) 75%,transparent)}
+#out i.own{background:color-mix(in srgb,var(--red) 20%,transparent)}
+#out i.on{background:var(--carve);color:var(--wood)}
+#out .hint{opacity:.75;font:400 18px/1.5 'Readex Pro',system-ui,sans-serif}
+.bar{position:relative;display:flex;gap:8px;padding:8px 16px 24px}
+.bar .main{background:var(--carve);color:var(--wood);border-color:var(--carve);flex:1 1 90px;max-width:200px}
+.bar .sz{padding:0;width:44px;margin:0}.bar .sz:nth-last-child(2){margin-inline-start:auto}
+#note{padding:20px 2px 0;font-size:15px}#note:empty{display:none}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr}.right{grid-column:2;grid-row:1/4;display:flex;flex-direction:column}.board{margin-top:40px;flex:1;min-height:440px}.built{margin-top:18px!important}#out{font-size:calc(var(--size,34px)*1.35);padding:18px 28px 4px}#out[dir=ltr]{font-size:calc(var(--size,34px)*.8)}}
+</style>
+
+<main>
+<div class="band"><div class="in">
+  <header class="top">
+    <h1>Somali in Arabic script</h1>
+    <div class="dir" role="group" aria-label="Direction">
+      <button id="toAr" aria-pressed="true">To Arabic script</button>
+      <button id="toSo" aria-pressed="false">To Latin letters</button>
+    </div>
+  </header>
+
+  <div class="tool">
+    <div class="sheet">
+      <div class="row">
+        <label for="text" id="textLabel">Somali text</label>
+        <label class="btn link" id="openLabel">Open .txt<input type="file" id="file" accept=".txt,text/plain"></label>
+        <button class="link" id="clear">Clear</button>
+      </div>
+      <textarea id="text" spellcheck="false" autocapitalize="sentences" autocorrect="off" autocomplete="off" lang="so" placeholder="Type or paste Somali here"></textarea>
+      <div class="chips" id="tries" aria-label="Examples"></div>
+      <div class="chips keys" id="keys" aria-label="Letters your keyboard may not have" hidden></div>
+    </div>
+
+    <div class="right">
+      <section class="board" aria-label="Result">
+        <svg class="grip" viewBox="0 0 150 50" aria-hidden="true"><path d="M4 50C24 49 38 41 44 26C49 11 60 3 75 3s26 8 31 23c6 15 20 23 40 24z" fill="var(--wood)"/><path d="M4 48C24 47 38 40 44 25C49 10 60 2 75 2s26 8 31 23" fill="none" stroke="var(--lit)" stroke-width="3"/><path d="M106 25c6 15 20 23 40 23" fill="none" stroke="var(--shade)" stroke-width="3"/><circle cx="75" cy="22" r="8" fill="var(--sky)"/><path d="M67.500 22a7.500 7.500 0 0 1 15 0" fill="none" stroke="var(--shade)" stroke-width="3"/></svg>
+        <svg class="grain" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="var(--shade)" stroke-width="1.500"><path d="M22 0C30 90 14 190 24 300M58 0c-6 100 12 170 2 300M96 0c10 80-8 200 4 300M141 0c-10 110 14 180 0 300M188 0c6 100-10 190 2 300M232 0c-8 90 12 210-2 300M279 0c10 60 26 90 26 140s-20 100-22 160M322 0c4 60-8 90-8 140s10 100 8 160M356 0c-6 90 10 200 0 300M384 0c4 100-8 190 0 300" vector-effect="non-scaling-stroke"/></svg>
+        <div id="out" lang="so-Arab" dir="rtl"></div>
+        <div class="bar"><button class="main" id="copy">Copy</button><button id="save">Save</button><button class="sz" id="smaller" aria-label="Smaller letters">A−</button><button class="sz" id="bigger" aria-label="Larger letters">A+</button></div>
+      </section>
+      <p id="note" role="status"></p>
+    </div>
+
+    <style>
+    .built{background:var(--paper);border-radius:14px;padding:16px 14px;margin-top:22px}
+    .built h2{font-size:20px;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin:0}
+    .built h2 span[dir]{font-size:34px;font-weight:400;line-height:1.5}
+    .cells{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+    .cells div{background:var(--soft);border-radius:10px;min-width:40px;flex:0 1 auto;padding:0 5px 8px;text-align:center}
+    .cells b{display:block;font:400 34px/1.75 var(--ar)}.cells span{font:600 16px/1 'Readex Pro',system-ui,sans-serif;direction:ltr;display:block}
+    .cells .new b{color:var(--red)}
+    .built bdi{font:400 25px/1 var(--ar)}
+    .built details{margin-top:10px}.built>button{margin-top:12px}.built summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px;width:max-content}
+    .swap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.swap span{min-width:52px;font-weight:600}
+    .swap button{font:400 28px/1 var(--ar);min-width:48px;border-color:var(--line)}.swap button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+    .typed{display:flex;gap:8px;margin-top:10px}.typed input{flex:1;font:400 26px/1.4 var(--ar);background:var(--soft);color:inherit;border:0;border-radius:10px;padding:0 12px;min-height:48px;width:0}
+    .opts{display:grid;gap:4px;margin-top:18px}
+    .opts label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-bottom:1.5px solid var(--line);cursor:pointer}
+    .opts input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:52px;height:30px;border-radius:15px;border:2px solid var(--ink);position:relative;cursor:pointer}
+    .opts input::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+    .opts input:checked{background:var(--ink)}.opts input:checked::after{inset-inline-start:26px;background:var(--sky)}
+    </style>
+    <section class="built" id="built" aria-label="How the word is built"></section>
+    <div class="opts" id="opts">
+      <label for="marks"><span>Vowel marks</span><input type="checkbox" role="switch" id="marks"></label>
+      <label for="names"><span>Arabic spelling for names</span><input type="checkbox" role="switch" id="names"></label>
+      <label for="digits"><span>Numbers as ١٢٣</span><input type="checkbox" role="switch" id="digits"></label>
+    </div>
+  </div>
+</div></div>
+
+<style>
+.key{background:var(--paper)}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.letters div{background:var(--soft);border-radius:10px;text-align:center;padding:0 2px 8px}
+.letters b{display:block;font:400 38px/1.75 var(--ar)}.letters span{font-weight:600;font-size:17px;display:block;line-height:1.2}.letters small{font-size:13px;line-height:1.2;display:block}
+.letters .new{background:var(--wood);color:var(--carve)}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:4px 6px;border-bottom:1.5px solid var(--line)}th{font-weight:600;font-size:15px;padding-block:10px}
+td[dir]{font-size:32px;line-height:1.5;text-align:center}th+th{text-align:center}td:first-child{font-weight:600;font-size:17px}tr.new td[dir]{color:var(--red)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.letters b{font-size:44px}}
+</style>
+<section class="band key"><div class="in">
+  <h2>The letter key</h2>
+  <p>This changes the letters, not the language: the words stay Somali. Most letters are the Arabic originals. The four sounds Arabic has no letter for, G, DH, E and O, are borrowed from languages that already write them. This is a proposed spelling, not an official standard.</p>
+  <div class="two">
+    <div class="letters" id="letters"></div>
+    <table><thead><tr><th>Vowel</th><th>After a letter</th><th>Starting a word</th></tr></thead><tbody id="vowels"></tbody></table>
+  </div>
+</div></section>
+
+<style>
+.mine ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.mine li{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);min-height:56px}.mine li span:first-child{flex:1;font-weight:600}.mine li span[dir]{font-size:28px}
+</style>
+<section class="band mine"><div class="in">
+  <h2>My spellings</h2>
+  <p id="mineNote"></p>
+  <ul id="mine"></ul>
+</div></section>
+</main>
+
+<script src="converter.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const KEY = 'somali-arabic-script-1';
+const TRIES = [
+  ['Introduction', "Magacaygu waa Cali. Waxaan ku noolahay Muqdisho. Aqoon la'aan waa iftiin la'aan."],
+  ['Greeting', 'Nabad ma tahay? Haa, waa nabad.'],
+  ['Proverb', 'Nin aan dhul marin dhaayo ma leh.'],
+  ['Mother', 'Hooyo, waan ku jeclahay.'],
+  ['Names', 'Assalaamu calaykum, Maxamed iyo Faadumo.'],
+  ['Date', 'Waxaan dhashay sannadkii 1990.']
+];
+const state = { text: TRIES[0][1], dir: 'ar', marks: true, names: true, digits: true, size: 34, words: {} };
+let tokens = [], sel = -1, undo = null, openEdit = false;
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } };
+let timer;
+const store = () => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {} }, 250) };
+
+/* ---------- result ---------- */
+const result = () => state.dir === 'ar' ? tokens.map(t => t.ar).join('') : Far.toLatin(state.text, state);
+function render(caret) {
+  const out = $('out'), ar = state.dir === 'ar';
+  tokens = ar ? Far.toArabic(state.text, state) : [];
+  if (caret != null) { // follow the word being typed
+    let at = 0, hit = -1;
+    tokens.forEach((t, i) => { if (t.kind && at < caret) hit = i; at += t.src.length });
+    sel = hit;
+  }
+  if (!tokens[sel]?.kind) sel = tokens.findIndex(t => t.kind);
+  if (!state.text.trim()) out.innerHTML = `<span class="hint">${ar ? 'The Arabic script appears here.' : 'The Somali spelling appears here.'}</span>`;
+  else if (ar && tokens.length < 6000) out.innerHTML = tokens.map((t, i) => t.kind ? `<i data-i="${i}" class="${t.kind}${i === sel ? ' on' : ''}">${esc(t.ar)}</i>` : esc(t.ar)).join('');
+  else out.textContent = result();
+  notes(); built(); store();
+}
+function notes() {
+  const n = [];
+  if (state.dir === 'ar') {
+    const loan = [...new Set(tokens.filter(t => t.parts).flatMap(t => t.parts.map(p => p.key)).filter(k => 'pvz'.includes(k || '-')))];
+    if (loan.length) n.push(`${loan.map(k => k.toUpperCase()).join(', ')} ${loan.length > 1 ? 'are' : 'is'} not in the Somali alphabet, so ${loan.length > 1 ? 'they are' : 'it is'} written ${loan.map(k => Far.CON[k]).join(' ')}.`);
+    const kept = [...new Set(tokens.filter(t => t.kind === 'kept').map(t => t.src))];
+    if (kept.length) n.push(`Left in Latin letters: ${kept.slice(0, 4).join(', ')}${kept.length > 4 ? ' and others' : ''}.`);
+    if (!state.marks && state.text.trim()) n.push('Without vowel marks, different words can look the same and may not convert back.');
+  } else if (Far.unmarked(state.text)) n.push('This text has no vowel marks, so some short vowels are missing from the result.');
+  $('note').textContent = n.join(' ');
+}
+
+/* ---------- how a word is built ---------- */
+const NEW = { g: 'گ (G) comes from Persian and Urdu.', dh: 'ڈ (DH) comes from Urdu, where it is the same curled-back d.', e: 'ێ (E) comes from Kurdish.', o: 'ۆ (O) comes from Kurdish.' };
+const nth = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
+function built() {
+  const box = $('built'), t = tokens[sel];
+  box.hidden = $('opts').hidden = state.dir !== 'ar';
+  if (!t || state.dir !== 'ar') { box.hidden = true; return }
+  const own = t.key && Object.hasOwn(state.words, t.key) ? state.words[t.key] : null;
+  let body = '', say = [];
+  if (t.parts) {
+    const u = Far.units(t.key), fresh = new Set();
+    body = `<div class="cells" dir="rtl">${t.parts.map((p, i) => {
+      const x = u[p.unit], k = x.v || x.c, isNew = NEW[k] && !(own?.swap?.[p.unit]);
+      if (isNew) fresh.add(k);
+      const a = state.marks ? p.ar : Far.bare(p.ar);
+      return `<div class="${isNew ? 'new' : ''}"><b>${/^[\u064B-\u0652]/.test(p.ar) ? (a ? 'ـ' + a : '–') : esc(a)}</b><span>${esc(p.src)}</span></div>`;
+    }).join('')}</div>`;
+    say = [...fresh].map(k => NEW[k]);
+    if (u[0].v && say.length < 2) say.push('A word that starts with a vowel needs a carrier letter in front.');
+    if (u.some(x => x.c && x.n === 2) && say.length < 2) say.push('The mark ـّ doubles a letter.');
+    if (u.some(x => x.c === "'") && say.length < 2) say.push('The apostrophe is a hamza, and it sits where Arabic spelling puts it.');
+    if (state.marks && t.ar.includes('\u0652') && say.length < 2) say.push('The mark ـْ means no vowel follows.');
+  }
+  if (t.kind === 'name') say = [t.phrase ? 'A set phrase, kept in its Arabic spelling.' : 'Kept in its Arabic spelling.'];
+  if (t.kind === 'kept') say = ['Left as it is, because it does not look like a Somali word.'];
+  if (t.kind === 'own' && !own?.sound) say.unshift('Your own spelling.');
+  let edit = '';
+  if (t.key && t.kind !== 'kept') {
+    const u = Far.units(t.key), seen = {}, count = {};
+    u.forEach(x => count[x.c] = (count[x.c] || 0) + 1);
+    const rows = !t.parts ? '' : u.map((x, i) => {
+      const alt = x.c === 'n' ? (i === u.length - 1 && ['ن', 'م']) : Far.ALT[x.c];
+      if (!alt) return '';
+      const now = own?.swap?.[i] || alt[0], n = seen[x.c] = (seen[x.c] || 0) + 1;
+      return `<div class="swap"><span>${count[x.c] > 1 ? (nth[n - 1] || n + 'th') + ' ' : ''}${x.c.toUpperCase()}</span>${alt.map(a => `<button data-swap="${i}" data-to="${a}" aria-pressed="${a === now}">${a}</button>`).join('')}</div>`;
+    }).join('');
+    const flip = t.kind === 'name' ? '<button data-act="sound">Write it by sound</button>' : own ? `<button data-act="reset">${own.sound ? 'Use the Arabic spelling' : 'Undo my spelling'}</button>` : '';
+    edit = `${flip}<details id="edit"${openEdit ? ' open' : ''}><summary>Change this spelling</summary>${rows ? `<p>If the word came from Arabic, you can put its original letter back.</p>${rows}` : ''}
+      <form class="typed"><input id="ownText" dir="rtl" lang="so-Arab" aria-label="Your spelling of ${esc(t.key)}" value="${esc(t.ar)}" autocomplete="off" spellcheck="false"><button>Use this</button></form></details>`;
+  }
+  box.innerHTML = `<h2><span>${esc(t.src)}</span><span dir="rtl" lang="so-Arab">${esc(t.ar)}</span></h2>${body}<p>${esc(say.join(' ')).replace(/[\u0600-\u06FF]+/g, '<bdi lang="ar">$&</bdi>')}</p>${edit}`;
+  $('edit')?.addEventListener('toggle', e => openEdit = e.target.open);
+}
+function setWord(key, v) {
+  if (v) state.words[key] = v; else delete state.words[key];
+  render(); mine();
+}
+$('built').addEventListener('click', e => {
+  const b = e.target.closest('button'), t = tokens[sel];
+  if (!b || !t) return;
+  if (b.dataset.swap) {
+    const swap = { ...state.words[t.key]?.swap }, i = b.dataset.swap, base = Far.CON[Far.units(t.key)[i].c];
+    if (b.dataset.to === base) delete swap[i]; else swap[i] = b.dataset.to;
+    setWord(t.key, Object.keys(swap).length ? { swap } : null);
+    $('built').querySelector(`[data-swap="${i}"][data-to="${b.dataset.to}"]`)?.focus();
+  }
+  if (b.dataset.act === 'sound') setWord(t.key, { sound: true });
+  if (b.dataset.act === 'reset') setWord(t.key, null);
+});
+$('built').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('ownText').value.trim();
+  if (v) setWord(tokens[sel].key, { text: v });
+});
+$('out').addEventListener('click', e => {
+  const w = e.target.closest('i');
+  if (!w || String(getSelection())) return;
+  $('out').querySelector('.on')?.classList.remove('on');
+  w.classList.add('on'); sel = +w.dataset.i; built();
+  $('built').scrollIntoView({ block: 'nearest' });
+});
+
+/* ---------- my spellings ---------- */
+function mine() {
+  const ks = Object.keys(state.words);
+  $('mineNote').textContent = ks.length ? 'Used everywhere in your text. They are saved in this browser only.' : 'Tap a word on the board and choose “Change this spelling”. Your version is then used every time the word appears.';
+  $('mine').innerHTML = ks.map(k => `<li><span>${esc(k)}</span><span dir="rtl" lang="so-Arab">${esc(Far.word(k, state).ar)}</span><button class="link" data-k="${esc(k)}" aria-label="Remove ${esc(k)}">Remove</button></li>`).join('');
+}
+$('mine').addEventListener('click', e => { const k = e.target.dataset.k; if (k != null) setWord(k, null) });
+
+/* ---------- input ---------- */
+const box = $('text');
+const fit = () => { box.style.height = 'auto'; box.style.height = box.scrollHeight + 'px' };
+function setText(v, caret) { state.text = box.value = v; sel = -1; fit(); render(caret) }
+box.addEventListener('input', () => { state.text = box.value; undo = null; $('clear').textContent = 'Clear'; fit(); render(box.selectionStart) });
+$('clear').addEventListener('click', () => {
+  if (undo != null) { setText(undo); undo = null; $('clear').textContent = 'Clear'; return }
+  if (!box.value) return;
+  const was = box.value; setText(''); undo = was; $('clear').textContent = 'Undo'; box.focus();
+});
+$('file').addEventListener('change', async e => { const f = e.target.files[0]; if (f) setText(await f.text()); e.target.value = '' });
+$('tries').innerHTML = TRIES.map(([n], i) => `<button data-t="${i}">${n}</button>`).join('');
+$('tries').addEventListener('click', e => { const i = e.target.dataset.t; if (i) setText(TRIES[i][1]) });
+const MARK = ['َ', 'ِ', 'ُ', 'ْ', 'ّ'];
+$('keys').innerHTML = ['گ', 'ڈ', 'ێ', 'ۆ', ...MARK].map(k => `<button data-k="${k}" aria-label="Insert ${k}">${MARK.includes(k) ? 'ـ' + k : k}</button>`).join('');
+$('keys').addEventListener('pointerdown', e => e.preventDefault());
+$('keys').addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; box.setRangeText(k, box.selectionStart, box.selectionEnd, 'end'); state.text = box.value; fit(); render() });
+
+/* ---------- direction, options, size ---------- */
+function face() {
+  const ar = state.dir === 'ar';
+  $('toAr').setAttribute('aria-pressed', ar); $('toSo').setAttribute('aria-pressed', !ar);
+  $('textLabel').textContent = ar ? 'Somali text' : 'Arabic-script text';
+  box.dir = ar ? 'ltr' : 'rtl'; box.lang = ar ? 'so' : 'so-Arab'; box.placeholder = ar ? 'Type or paste Somali here' : 'Paste it here';
+  $('out').dir = ar ? 'rtl' : 'ltr'; $('out').lang = ar ? 'so-Arab' : 'so';
+  $('tries').hidden = !ar; $('keys').hidden = ar;
+  for (const k of ['marks', 'names', 'digits']) $(k).checked = state[k];
+  document.documentElement.style.setProperty('--size', state.size + 'px');
+}
+const turn = d => { if (state.dir === d) return; const v = result(); state.dir = d; undo = null; $('clear').textContent = 'Clear'; face(); setText(v) };
+$('toAr').addEventListener('click', () => turn('ar')); $('toSo').addEventListener('click', () => turn('so'));
+for (const k of ['marks', 'names', 'digits']) $(k).addEventListener('change', e => { state[k] = e.target.checked; render() });
+const grow = d => { state.size = Math.min(64, Math.max(22, state.size + d)); face(); store() };
+$('smaller').addEventListener('click', () => grow(-4)); $('bigger').addEventListener('click', () => grow(4));
+
+/* ---------- copy and save ---------- */
+const flash = (b, s, was) => { b.textContent = s; setTimeout(() => b.textContent = was, 1600) };
+$('copy').addEventListener('click', async () => {
+  const v = result(); if (!v.trim()) return;
+  try { await navigator.clipboard.writeText(v); flash($('copy'), 'Copied', 'Copy') }
+  catch {
+    const r = document.createRange(); r.selectNodeContents($('out'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok = false; try { ok = document.execCommand('copy') } catch {}
+    if (ok) s.removeAllRanges();
+    flash($('copy'), ok ? 'Copied' : 'Selected', 'Copy');
+  }
+});
+$('save').addEventListener('click', () => {
+  const v = result(); if (!v.trim()) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + v], { type: 'text/plain;charset=utf-8' })); // the BOM helps phone previews pick UTF-8
+  a.download = state.dir === 'ar' ? 'somali-arabic-script.txt' : 'somali-latin.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  flash($('save'), 'Saved', 'Save');
+});
+
+/* ---------- letter key ---------- */
+const FROM = { g: 'Persian', dh: 'Urdu' };
+$('letters').innerHTML = [["'", 'ء'], ...'b t j x kh d r s sh dh c g f q k l m n w h y'.split(' ').map(k => [k, Far.CON[k]])]
+  .map(([k, a]) => `<div class="${FROM[k] ? 'new' : ''}"><b lang="ar">${a}</b><span>${k.toUpperCase()}</span>${FROM[k] ? `<small>${FROM[k]}</small>` : ''}</div>`).join('')
+  + '<div><b lang="ar">بّ</b><span>BB</span><small>Doubled</small></div><div><b lang="ar">بْ</b><span>B</span><small>No vowel after</small></div>';
+$('vowels').innerHTML = 'aiueo'.split('').flatMap(v => [0, 1].map(n => `<tr class="${'eo'.includes(v) ? 'new' : ''}"><td>${v.repeat(n + 1)}</td><td dir="rtl">ب${Far.AFTER[v][n]}</td><td dir="rtl">${Far.START[v][n]}</td></tr>`)).join('');
+
+/* ---------- start ---------- */
+function start(d) {
+  for (const k in state) if (d && typeof d[k] === typeof state[k] && d[k] !== null) state[k] = d[k];
+  face(); box.value = state.text; fit();
+  sel = -1; tokens = [];
+  render(); mine();
+  const i = tokens.findIndex(t => t.src === 'noolahay');
+  if (i > -1) { sel = i; render() }
+}
+start(load());
+document.fonts?.ready.then(fit);
+addEventListener('resize', fit);
+}
+</script>
+</body>
+</html>
